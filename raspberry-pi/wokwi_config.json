@@ -1,0 +1,9 @@
+{
+  "name": "QuantumMine Pi Demo",
+  "description": "Run pi_miner.py or pi_client.py inside a Raspberry Pi style Python environment.",
+  "notes": [
+    "Wokwi Raspberry Pi support changes over time; use this file as project metadata.",
+    "For full Pi OS emulation, QEMU or a physical Raspberry Pi gives a closer environment."
+  ],
+  "defaultCommand": "python pi_miner.py --difficulty 4"
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuantumMine Pi Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Local research demo</p>
+          <h1>QuantumMine Pi</h1>
+          <p class="summary">
+            Compare classical nonce search with a Grover-inspired optimizer and
+            an ML-assisted range predictor on synthetic proof-of-work challenges.
+          </p>
+        </div>
+        <div class="status" id="api-status">API not checked</div>
+      </section>
+
+      <section class="controls" aria-label="Mining controls">
+        <label>
+          API URL
+          <input id="api-url" value="http://localhost:8000" />
+        </label>
+        <label>
+          Seed
+          <input id="seed" value="quantummine-pi" />
+        </label>
+        <label>
+          Difficulty
+          <input id="difficulty" type="number" min="1" max="6" value="4" />
+        </label>
+        <label>
+          Max nonce
+          <input id="max-nonce" type="number" min="256" max="5000000" value="100000" />
+        </label>
+        <button id="optimize">Optimize range</button>
+        <button id="mine">Mine optimized range</button>
+      </section>
+
+      <section class="grid" aria-label="Results">
+        <article>
+          <h2>Optimized Window</h2>
+          <dl>
+            <div><dt>Start</dt><dd id="window-start">-</dd></div>
+            <div><dt>End</dt><dd id="window-end">-</dd></div>
+            <div><dt>Confidence</dt><dd id="window-confidence">-</dd></div>
+            <div><dt>Method</dt><dd id="window-method">-</dd></div>
+          </dl>
+        </article>
+
+        <article>
+          <h2>Mining Result</h2>
+          <dl>
+            <div><dt>Solved</dt><dd id="solved">-</dd></div>
+            <div><dt>Nonce</dt><dd id="nonce">-</dd></div>
+            <div><dt>Attempts</dt><dd id="attempts">-</dd></div>
+            <div><dt>Hash rate</dt><dd id="hash-rate">-</dd></div>
+          </dl>
+        </article>
+      </section>
+
+      <section class="live-duco" aria-label="Live Duino-Coin mining">
+        <div>
+          <h2>Live DUCO Mining</h2>
+          <p>
+            Mine and submit one real Duino-Coin share from this machine. Use only
+            your own Duino-Coin account.
+          </p>
+        </div>
+        <div class="live-controls">
+          <label>
+            DUCO username
+            <input id="duco-username" placeholder="Your username" />
+          </label>
+          <label>
+            Difficulty
+            <select id="duco-difficulty">
+              <option value="LOW">LOW</option>
+              <option value="MEDIUM">MEDIUM</option>
+              <option value="NET">NET</option>
+            </select>
+          </label>
+          <label>
+            Mining key
+            <input id="duco-key" type="password" placeholder="Optional" />
+          </label>
+          <button id="duco-mine">Mine 1 live share</button>
+        </div>
+        <dl class="live-result">
+          <div><dt>Accepted</dt><dd id="duco-accepted">-</dd></div>
+          <div><dt>Pool</dt><dd id="duco-pool">-</dd></div>
+          <div><dt>Nonce</dt><dd id="duco-nonce">-</dd></div>
+          <div><dt>Hash rate</dt><dd id="duco-hash-rate">-</dd></div>
+          <div><dt>Feedback</dt><dd id="duco-feedback">-</dd></div>
+        </dl>
+      </section>
+
+      <section class="log-wrap" aria-label="Event log">
+        <h2>Run Log</h2>
+        <pre id="log"></pre>
+      </section>
+    </main>
+
+    <script src="./stats.js"></script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+
+\title{Quantum-Inspired Nonce Optimization for Proof-of-Work Search on Constrained Hardware}
+
+\author{\IEEEauthorblockN{Your Name}
+\IEEEauthorblockA{Department of Computer Science\\
+Your University\\
+Email: your.email@example.com}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper presents QuantumMine Pi, an educational proof-of-work benchmarking
+system that compares classical nonce search with Grover-inspired candidate
+selection and ML-assisted range prediction. The system runs with a FastAPI
+backend, a browser dashboard, and Raspberry Pi style client scripts. Experiments
+use synthetic SHA-1 challenges to keep evaluation repeatable and safe. The
+expected result is that quantum simulation on classical hardware is slower than
+direct brute-force search, while learned range prediction may reduce attempts on
+repeated challenge distributions.
+\end{abstract}
+
+\section{Introduction}
+Proof-of-work systems rely on repeated hashing to find a nonce satisfying a
+difficulty target. Quantum search offers a theoretical reduction in query
+complexity, but practical systems remain limited by available qubits, simulator
+costs, and hardware constraints.
+
+\section{Background}
+This section should cover SHA-based proof-of-work, Grover's algorithm, quantum
+simulation limits, and prior theoretical work on quantum mining.
+
+\section{System Design}
+QuantumMine Pi contains a browser dashboard, FastAPI backend, classical miner,
+Grover-inspired optimizer, ML range predictor, and Raspberry Pi client.
+
+\section{Methodology}
+The benchmark compares classical full-range search, Grover-inspired search
+windows, and ML-assisted windows. Metrics include solve rate, attempts, elapsed
+time, and hashes per second.
+
+\section{Results}
+Insert benchmark tables and figures generated from \texttt{benchmark_results.csv}.
+
+\section{Discussion}
+Discuss why classical simulation of quantum circuits does not provide a real
+mining advantage, and where range prediction helps or fails.
+
+\section{Conclusion}
+QuantumMine Pi provides a reproducible student-scale framework for studying
+nonce optimization under constrained conditions.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
